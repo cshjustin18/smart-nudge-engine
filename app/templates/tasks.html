@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Learning Tasks</h2>
+
+<form method="post" action="/ui/tasks" class="form-card">
+  <h3>新增 Task</h3>
+
+  <label>Agent</label>
+  <select name="agent_id" required>
+    {% for a in agents %}
+    <option value="{{ a.agent_id }}">{{ a.agent_id }} - {{ a.agent_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Task Type</label>
+  <select name="task_type" required>
+    <option value="mandatory_module">mandatory_module</option>
+    <option value="recall_quiz">recall_quiz</option>
+  </select>
+
+  <label>Module Title</label>
+  <input type="text" name="module_title" required />
+
+  <label>Due At</label>
+  <input type="datetime-local" name="due_at" required />
+
+  <label>Status</label>
+  <select name="status" required>
+    <option value="pending">pending</option>
+    <option value="completed">completed</option>
+    <option value="cancelled">cancelled</option>
+  </select>
+
+  <button type="submit">建立 Task</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Agent ID</th>
+    <th>Task Type</th>
+    <th>Module</th>
+    <th>Due At</th>
+    <th>Status</th>
+    <th>Notified</th>
+    <th>Action</th>
+  </tr>
+  {% for t in tasks %}
+  <tr>
+    <td>{{ t.task_id }}</td>
+    <td>{{ t.agent_id }}</td>
+    <td>{{ t.task_type }}</td>
+    <td>{{ t.module_title }}</td>
+    <td>{{ t.due_at }}</td>
+    <td>{{ t.status }}</td>
+    <td>{{ t.notification_sent }}</td>
+    <td>
+        <a href="/ui/tasks/edit/{{ t.task_id }}" class="edit-link">Edit</a>
+
+        <form method="post" action="/ui/tasks/delete" style="margin: 6px 0 0 0;">
+            <input type="hidden" name="task_id" value="{{ t.task_id }}" />
+            <button type="submit" class="danger-btn">Delete</button>
+        </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

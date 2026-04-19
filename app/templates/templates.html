@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Template Builder</h2>
+
+<form method="post" action="/ui/templates" class="form-card">
+  <h3>新增模板</h3>
+
+  <label>Trigger Type</label>
+  <select name="trigger_type" required>
+    <option value="bio_rhythm_peak">bio_rhythm_peak</option>
+    <option value="streak_warning">streak_warning</option>
+    <option value="spaced_repetition_due">spaced_repetition_due</option>
+  </select>
+
+  <label>Channel Type</label>
+  <select name="channel_type" required>
+    <option value="EMAIL">EMAIL</option>
+    <option value="LINE">LINE</option>
+    <option value="PUSH">PUSH</option>
+  </select>
+
+  <label>Title Template</label>
+  <input type="text" name="title_template" placeholder="Hi {{agent_name}}" />
+
+  <label>Message Body</label>
+  <textarea name="message_body_string" rows="4" required placeholder="請在最佳學習時段前複習 {{module_title }}"></textarea>
+
+  <label class="checkbox-row">
+    <input type="checkbox" name="is_active" checked />
+    Active
+  </label>
+
+  <button type="submit">建立模板</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Trigger</th>
+    <th>Channel</th>
+    <th>Title</th>
+    <th>Body</th>
+    <th>Active</th>
+    <th>Action</th>
+  </tr>
+  {% for t in templates_list %}
+  <tr>
+    <td>{{ t.template_id }}</td>
+    <td>{{ t.trigger_type }}</td>
+    <td>{{ t.channel_type }}</td>
+    <td>{{ t.title_template }}</td>
+    <td>{{ t.message_body_string }}</td>
+    <td>{{ t.is_active }}</td>
+    <td>
+      <a href="/ui/templates/edit/{{ t.template_id }}" class="edit-link">Edit</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

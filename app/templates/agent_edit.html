@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Agent</h2>
+
+<form method="post" action="/ui/agents/edit/{{ agent.agent_id }}" class="form-card">
+  <label>Agent Name</label>
+  <input type="text" name="agent_name" value="{{ agent.agent_name }}" required />
+
+  <label>Email</label>
+  <input type="email" name="email" value="{{ agent.email or '' }}" />
+
+  <label>LINE User ID</label>
+  <input type="text" name="line_user_id" value="{{ agent.line_user_id or '' }}" />
+
+  <label>Push Device Token</label>
+  <input type="text" name="push_device_token" value="{{ agent.push_device_token or '' }}" />
+
+  <label>Timezone</label>
+  <input type="text" name="timezone" value="{{ agent.timezone }}" required />
+
+  <label>Peak Learning Time</label>
+  <input type="time" name="peak_learning_time" value="{{ agent.peak_learning_time.strftime('%H:%M') }}" required />
+
+  <button type="submit">更新 Agent</button>
+  <a href="/ui/agents" class="secondary-link">Back</a>
+</form>
+{% endblock %}

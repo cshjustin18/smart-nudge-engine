@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Preference</h2>
+
+<form method="post" action="/ui/preferences/edit/{{ agent.agent_id }}" class="form-card">
+  <p><strong>Agent:</strong> {{ agent.agent_name }} (ID: {{ agent.agent_id }})</p>
+
+  <label>Preferred Channel</label>
+  <select name="preferred_channel" required>
+    <option value="EMAIL" {% if pref and pref.preferred_channel == "EMAIL" %}selected{% endif %}>EMAIL</option>
+    <option value="LINE" {% if pref and pref.preferred_channel == "LINE" %}selected{% endif %}>LINE</option>
+    <option value="PUSH" {% if pref and pref.preferred_channel == "PUSH" %}selected{% endif %}>PUSH</option>
+  </select>
+
+  <label>DND Start Time</label>
+  <input
+    type="time"
+    name="dnd_start_time"
+    value="{{ pref.dnd_start_time.strftime('%H:%M') if pref and pref.dnd_start_time else '' }}"
+  />
+
+  <label>DND End Time</label>
+  <input
+    type="time"
+    name="dnd_end_time"
+    value="{{ pref.dnd_end_time.strftime('%H:%M') if pref and pref.dnd_end_time else '' }}"
+  />
+
+  <label class="checkbox-row">
+    <input type="checkbox" name="is_opted_out" {% if pref and pref.is_opted_out %}checked{% endif %} />
+    Opt Out
+  </label>
+
+  <button type="submit">更新 Preference</button>
+  <a href="/ui/preferences" class="secondary-link">Back</a>
+</form>
+{% endblock %}

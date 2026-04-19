@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Dispatch Logs</h2>
+
+<form method="post" action="/ui/logs/clear" style="margin-bottom: 16px;">
+  <button type="submit" class="danger-btn">Clear All Logs</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Agent</th>
+    <th>Task</th>
+    <th>Status</th>
+    <th>Tracking Token</th>
+    <th>Sent</th>
+    <th>Opened</th>
+    <th>Last Error</th>
+    <th>Action</th>
+  </tr>
+  {% for log in logs %}
+  <tr>
+    <td>{{ log.dispatch_id }}</td>
+    <td>{{ log.agent_id }}</td>
+    <td>{{ log.task_id }}</td>
+    <td>{{ log.status }}</td>
+    <td class="token-cell">{{ log.tracking_token }}</td>
+    <td>{{ log.sent_timestamp }}</td>
+    <td>{{ log.opened_timestamp }}</td>
+    <td>{{ log.last_error }}</td>
+    <td>
+      {% if log.status != "opened" %}
+      <form method="post" action="/ui/logs/open" style="margin: 0;">
+        <input type="hidden" name="tracking_token" value="{{ log.tracking_token }}" />
+        <button type="submit">Simulate Open</button>
+      </form>
+      {% else %}
+      已開啟
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

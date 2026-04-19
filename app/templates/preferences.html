@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Preference Center</h2>
+
+<form method="post" action="/ui/preferences" class="form-card">
+  <h3>更新 Preference</h3>
+
+  <label>Agent</label>
+  <select name="agent_id" required>
+    {% for a in agents %}
+    <option value="{{ a.agent_id }}">{{ a.agent_id }} - {{ a.agent_name }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Preferred Channel</label>
+  <select name="preferred_channel" required>
+    <option value="EMAIL">EMAIL</option>
+    <option value="LINE">LINE</option>
+    <option value="PUSH">PUSH</option>
+  </select>
+
+  <label>DND Start Time</label>
+  <input type="time" name="dnd_start_time" />
+
+  <label>DND End Time</label>
+  <input type="time" name="dnd_end_time" />
+
+  <label class="checkbox-row">
+    <input type="checkbox" name="is_opted_out" />
+    Opt Out
+  </label>
+
+  <button type="submit">儲存 Preference</button>
+</form>
+
+<table>
+  <tr>
+    <th>Agent ID</th>
+    <th>Channel</th>
+    <th>DND Start</th>
+    <th>DND End</th>
+    <th>Opt Out</th>
+    <th>Action</th>
+  </tr>
+  {% for p in prefs %}
+  <tr>
+    <td>{{ p.agent_id }}</td>
+    <td>{{ p.preferred_channel }}</td>
+    <td>{{ p.dnd_start_time }}</td>
+    <td>{{ p.dnd_end_time }}</td>
+    <td>{{ p.is_opted_out }}</td>
+    <td>
+      <a href="/ui/preferences/edit/{{ p.agent_id }}" class="edit-link">Edit</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

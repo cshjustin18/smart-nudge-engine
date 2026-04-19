@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Template</h2>
+
+<form method="post" action="/ui/templates/edit/{{ template.template_id }}" class="form-card">
+  <label>Trigger Type</label>
+  <select name="trigger_type" required>
+    <option value="bio_rhythm_peak" {% if template.trigger_type == "bio_rhythm_peak" %}selected{% endif %}>bio_rhythm_peak</option>
+    <option value="streak_warning" {% if template.trigger_type == "streak_warning" %}selected{% endif %}>streak_warning</option>
+    <option value="spaced_repetition_due" {% if template.trigger_type == "spaced_repetition_due" %}selected{% endif %}>spaced_repetition_due</option>
+  </select>
+
+  <label>Channel Type</label>
+  <select name="channel_type" required>
+    <option value="EMAIL" {% if template.channel_type == "EMAIL" %}selected{% endif %}>EMAIL</option>
+    <option value="LINE" {% if template.channel_type == "LINE" %}selected{% endif %}>LINE</option>
+    <option value="PUSH" {% if template.channel_type == "PUSH" %}selected{% endif %}>PUSH</option>
+  </select>
+
+  <label>Title Template</label>
+  <input type="text" name="title_template" value="{{ template.title_template or '' }}" />
+
+  <label>Message Body</label>
+  <textarea name="message_body_string" rows="5" required>{{ template.message_body_string }}</textarea>
+
+  <label class="checkbox-row">
+    <input type="checkbox" name="is_active" {% if template.is_active %}checked{% endif %} />
+    Active
+  </label>
+
+  <button type="submit">更新模板</button>
+  <a href="/ui/templates" class="secondary-link">Back</a>
+</form>
+{% endblock %}

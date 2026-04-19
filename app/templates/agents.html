@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Agent Management</h2>
+
+<form method="post" action="/ui/agents" class="form-card">
+  <h3>新增 Agent</h3>
+
+  <label>Agent Name</label>
+  <input type="text" name="agent_name" required />
+
+  <label>Email</label>
+  <input type="email" name="email" placeholder="example@email.com" />
+
+  <label>LINE User ID</label>
+  <input type="text" name="line_user_id" />
+
+  <label>Push Device Token</label>
+  <input type="text" name="push_device_token" />
+
+  <label>Timezone</label>
+  <input type="text" name="timezone" value="Asia/Taipei" required />
+
+  <label>Peak Learning Time</label>
+  <input type="time" name="peak_learning_time" required />
+
+  <button type="submit">建立 Agent</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>LINE User ID</th>
+    <th>Push Token</th>
+    <th>Timezone</th>
+    <th>Peak Learning Time</th>
+    <th>Action</th>
+  </tr>
+  {% for a in agents %}
+  <tr>
+    <td>{{ a.agent_id }}</td>
+    <td>{{ a.agent_name }}</td>
+    <td>{{ a.email }}</td>
+    <td>{{ a.line_user_id }}</td>
+    <td>{{ a.push_device_token }}</td>
+    <td>{{ a.timezone }}</td>
+    <td>{{ a.peak_learning_time }}</td>
+    <td>
+      <a href="/ui/agents/edit/{{ a.agent_id }}" class="edit-link">Edit</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
